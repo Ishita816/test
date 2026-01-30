@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <style>
+    /* BODY */
+    body { 
+      font-family: Arial, sans-serif; 
+      background: #f0f2f5; 
+      margin: 0; 
+      padding: 0;
+    }
+
+    /* CONTAINER */
+    .container {
+      width: 90%; 
+      margin: 30px auto; 
+      background: #fff;
+      padding: 25px 30px; 
+      border-radius: 12px; 
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    h2, h3 { color: #333; margin-bottom: 15px; }
+
+    /* ADD USER FORM HORIZONTAL */
+    .add-user-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .add-user-form input,
+    .add-user-form select {
+      flex: 1; /* all inputs equal width */
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .add-user-form button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(90deg, #FF8C00, #FF3D00);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .add-user-form button:hover { opacity: 0.9; }
+
+    /* TABLE */
+    table {
+      width: 100%; 
+      border-collapse: collapse; 
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid #ccc; 
+      padding: 10px; 
+      text-align: center; 
+      font-size: 14px;
+    }
+
+    th {
+      background: #5563DE; 
+      color: white; 
+      cursor: pointer;
+    }
+
+    tr:hover { background-color: #f1f1f1; }
+
+    table button {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: none;
+      background: linear-gradient(90deg, #FF8C00, #FF3D00);
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    table button:hover { opacity: 0.9; }
+
+    /* PROFILE POPUP */
+    #profileView {
+      display: none;
+      position: fixed;
+      top:50%;
+      left:50%;
+      transform: translate(-50%, -50%);
+      background:#fff;
+      padding: 25px 30px;
+      border-radius:12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      text-align: center;
+      width: 300px;
+    }
+
+    #profileView .person-icon {
+      font-size: 80px;
+      margin-bottom: 15px;
+      color: #5563DE;
+    }
+
+    #profileView p { margin: 5px 0; font-size: 14px; color: #333; }
+
+    #profileView button {
+      margin-top: 15px;
+      background: linear-gradient(90deg, #FF8C00, #FF3D00);
+      color: #fff;
+      border-radius: 8px;
+      padding: 10px;
+      width: 100%;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #profileView button:hover { opacity: 0.9; }
+
+    /* LOGOUT BUTTON */
+    .logout-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      background: linear-gradient(90deg, #FF8C00, #FF3D00);
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .logout-btn:hover { opacity: 0.9; }
+
+    /* RESPONSIVE */
+    @media screen and (max-width: 768px) {
+      .add-user-form { flex-direction: column; }
+      .add-user-form input, .add-user-form select, .add-user-form button { width: 100%; }
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Welcome <span id="userTitle"></span></h2>
+
+  <!-- ADMIN PANEL -->
+  <div id="adminPanel">
+    <h3>Add User</h3>
+
+    <div class="add-user-form">
+      <input id="adminName" placeholder="Name">
+      <input id="adminEmail" placeholder="Email">
+      <input id="adminMobile" placeholder="Mobile">
+      <input id="adminSalary" placeholder="Salary">
+      <select id="adminHR">
+        <option value="">HR Rating</option>
+        <option>Excellent</option>
+        <option>Good</option>
+        <option>Average</option>
+      </select>
+      <button onclick="adminAddUser()">Add User</button>
+    </div>
+
+    <h3>Users</h3>
+    <input id="filterInput" placeholder="Search by name/email" onkeyup="filterTable()">
+
+    <table id="usersTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>Salary</th>
+          <th>HR</th>
+          <th>Performance</th>
+          <th>View</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- USER PANEL -->
+<div id="userPanel">
+  <h3>Your Details</h3>
+
+  <!-- Update Details Button -->
+  <button onclick="showUpdateForm()" style="margin-bottom:10px; background:#5563DE; color:white; border:none; padding:8px 12px; border-radius:6px; cursor:pointer;">
+    Update Your Details
+  </button>
+
+  <!-- Update Form (hidden initially) -->
+  <div id="updateForm" style="display:none; margin-bottom:20px;">
+    <input type="text" id="updMobile" placeholder="Mobile">
+    <input type="text" id="updSalary" placeholder="Salary">
+    <select id="updHR">
+      <option value="">HR Rating</option>
+      <option>Excellent</option>
+      <option>Good</option>
+      <option>Average</option>
+    </select>
+    <select id="updPerformance">
+      <option value="">Performance Rating</option>
+      <option>Excellent</option>
+      <option>Good</option>
+      <option>Average</option>
+    </select>
+    <button onclick="updateUserDetails()">Save Details</button>
+  </div>
+
+  <table id="singleUserTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Mobile</th>
+        <th>Salary</th>
+        <th>HR</th>
+        <th>Performance</th>
+        <th>View</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+
+<!-- PROFILE VIEW -->
+<div id="profileView">
+  <div class="person-icon">👤</div>
+  <p id="profileName"></p>
+  <p id="profileEmail"></p>
+  <p id="profileMobile"></p>
+  <p id="profileSalary"></p>
+  <p id="profileHR"></p>
+  <p id="profilePerformance"></p>
+  <button onclick="closeProfile()">Close</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

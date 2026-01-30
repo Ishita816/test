@@ -1,0 +1,189 @@
+/* ---------- BODY & GENERAL ---------- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #74ABE2, #5563DE);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* ---------- AUTH / LOGIN PAGE ---------- */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.auth-card {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    width: 350px;
+    text-align: center;
+}
+
+.auth-card h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+input, select {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    color: white;
+    margin-top: 10px;
+}
+
+.btn-gradient {
+    background: linear-gradient(90deg, #FF8C00, #FF3D00);
+    transition: 0.3s;
+}
+
+.btn-gradient:hover {
+    opacity: 0.9;
+}
+
+.link {
+    color: #5563DE;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* ---------- DASHBOARD CONTAINER ---------- */
+.container {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    width: 80%;
+    max-width: 1000px;
+    margin: 20px auto;
+}
+
+/* ---------- HEADINGS ---------- */
+h2, h3 {
+    color: #333;
+}
+
+/* ---------- INPUTS & SELECT ---------- */
+input, select {
+    padding: 8px;
+    margin: 5px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* ---------- TABLE ---------- */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    cursor: pointer;
+    background: #5563DE;
+    color: white;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* ---------- PROFILE VIEW POPUP ---------- */
+#profileView {
+    display: none;
+    position: fixed;
+    top:50%;
+    left:50%;
+    transform: translate(-50%, -50%);
+    background:white;
+    padding: 20px 30px;
+    border-radius:12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    text-align: center;
+    width: 300px;
+}
+
+/* Person Icon */
+#profileView .person-icon {
+    font-size: 80px;
+    margin-bottom: 15px;
+    color: #5563DE;
+}
+
+/* Profile Info Text */
+#profileView p {
+    margin: 5px 0;
+    font-size: 14px;
+    color: #333;
+}
+
+/* Profile Close Button */
+#profileView button {
+    margin-top: 15px;
+    background: linear-gradient(90deg, #FF8C00, #FF3D00);
+    color: #fff;
+    border-radius: 8px;
+    padding: 10px;
+    width: 100%;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#profileView button:hover {
+    opacity: 0.9;
+}
+
+/* ---------- ADDITIONAL STYLING FOR DASHBOARD BUTTONS ---------- */
+table button {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+table button:hover {
+    opacity: 0.9;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+    .container {
+        width: 95%;
+        padding: 15px;
+    }
+
+    input, select, button {
+        font-size: 13px;
+    }
+
+    #profileView {
+        width: 90%;
+    }
+}
